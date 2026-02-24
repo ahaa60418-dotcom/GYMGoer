@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Fitness System Pro</title>
+    <style>
+        :root {
+            --primary: #ff6a00;
+            --secondary: #ee0979;
+            --bg: #0b0b0d;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --text: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 32px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 40px 20px;
+            border-radius: 25px;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-12px);
+            border-color: var(--primary);
+            box-shadow: 0 15px 35px rgba(255, 106, 0, 0.2);
+        }
+
+        .section {
+            display: none;
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 30px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .back-btn {
+            display: inline-block;
+            color: var(--primary);
+            cursor: pointer;
+            margin-bottom: 25px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .workout-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .day-box {
+            background: rgba(255, 255, 255, 0.03);
+            border-right: 4px solid var(--primary);
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .day-box h3 { color: var(--primary); margin-bottom: 10px; }
+        .exercise-list { list-style: none; font-size: 15px; }
+        .exercise-list li { margin-bottom: 5px; padding-bottom: 5px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+
+        input, select {
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            color: white;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .result-box {
+            margin-top: 25px;
+            padding: 20px;
+            background: rgba(255,106,0,0.1);
+            border-radius: 15px;
+            border: 1px dashed var(--primary);
+        }
+    </style>
+</head>
+<body>
+
+<header>🔥 Elite Fitness Smart System</header>
+
+<div class="dashboard" id="dashboard">
+    <div class="card" onclick="showSection('cutting')">
+        <h2>🔥 Cutting Phase</h2>
+        <p>خسارة دهون + جدول تمارين احترافي</p>
+    </div>
+    <div class="card" onclick="showSection('bulking')">
+        <h2>💪 Bulking Phase</h2>
+        <p>تضخيم عضلي احترافي (Push/Pull/Legs)</p>
+    </div>
+    <div class="card" onclick="showSection('lab')">
+        <h2>🧪 The Smart Lab</h2>
+        <p>تحليل الـ BMI والوزن المثالي</p>
+    </div>
+    <div class="card" onclick="showSection('fatmap')">
+        <h2>🗺️ Fat Map</h2>
+        <p>تحليل توزيع الدهون العنيدة</p>
+    </div>
+</div>
+
+<div class="section" id="cutting">
+    <span class="back-btn" onclick="goHome()">⬅ العودة للرئيسية</span>
+    <h2>🔥 نظام التنشيف الاحترافي (12 أسبوع)</h2>
+    <div class="workout-grid">
+        <div class="day-box"><h3>🟥 اليوم 1: Push</h3><ul class="exercise-list"><li>Barbell Bench Press | 3×10</li><li>Dips | 3×15</li><li>Push-ups | 4×20</li></ul></div>
+        <div class="day-box"><h3>🟦 اليوم 2: Pull</h3><ul class="exercise-list"><li>Pull-ups | 3×Max</li><li>Seated Row | 3×12</li><li>Hammer Curls | 3×12</li></ul></div>
+        <div class="day-box"><h3>🟩 اليوم 3: راحة نشطة</h3><p>30 دقيقة مشي + Plank</p></div>
+        <div class="day-box"><h3>🟫 اليوم 4: Legs</h3><ul class="exercise-list"><li>Back Squat | 3×10</li><li>Leg Press | 3×12</li><li>Box Jumps | 4×12</li></ul></div>
+        <div class="day-box"><h3>🟪 اليوم 5: Core + Fat Burn</h3><ul class="exercise-list"><li>Leg Raises | 3×15</li><li>Burpees | 4×15</li><li>Jump Rope | 4×1 Min</li></ul></div>
+    </div>
+</div>
+
+<div class="section" id="bulking">
+    <span class="back-btn" onclick="goHome()">⬅ العودة للرئيسية</span>
+    <h2>💪 جدول تضخيم احترافي – 5 أيام</h2>
+    
+    <div class="workout-grid">
+        <div class="day-box">
+            <h3>🟥 اليوم 1 – صدر + تراي (Push)</h3>
+            <ul class="exercise-list">
+                <li>بنش برس بار | 4 × 8–10</li>
+                <li>بنش دمبل مائل | 3 × 10–12</li>
+                <li>تفتيح دمبل | 3 × 12–15</li>
+                <li>متوازي (Dips) | 3 × 8–12</li>
+                <li>تراي كيبل | 3 × 12–15</li>
+                <li>تراي دمبل خلف الرأس | 3 × 10–12</li>
+            </ul>
+        </div>
+
+        <div class="day-box">
+            <h3>🟦 اليوم 2 – ظهر + باي (Pull)</h3>
+            <ul class="exercise-list">
+                <li>سحب أمامي (Lat Pulldown) | 4 × 8–12</li>
+                <li>بار منحني (Barbell Row) | 4 × 8–10</li>
+                <li>سحب أرضي كيبل | 3 × 10–12</li>
+                <li>Face Pull | 3 × 12–15</li>
+                <li>باي بار مستقيم | 3 × 8–10</li>
+                <li>باي دمبل تبادلي | 3 × 10–12</li>
+            </ul>
+        </div>
+
+        <div class="day-box">
+            <h3>🟩 اليوم 3 – أرجل (Legs)</h3>
+            <ul class="exercise-list">
+                <li>سكوات بار | 4 × 8–10</li>
+                <li>Leg Press | 4 × 10–12</li>
+                <li>Leg Curl | 3 × 12–15</li>
+                <li>Leg Extension | 3 × 12–15</li>
+                <li>سمانة واقف | 4 × 15–20</li>
+            </ul>
+        </div>
+
+        <div class="day-box">
+            <h3>🟨 اليوم 4 – أكتاف + بطن</h3>
+            <ul class="exercise-list">
+                <li>ضغط كتف بار | 4 × 8–10</li>
+                <li>رفرفة جانبي دمبل | 4 × 12–15</li>
+                <li>رفرفة خلفي | 3 × 12–15</li>
+                <li>ترابيس بار | 3 × 10–12</li>
+                <li>بطن كرنش | 3 × 20</li>
+                <li>رفع رجلين | 3 × 15</li>
+            </ul>
+        </div>
+
+        <div class="day-box">
+            <h3>🟪 اليوم 5 – Upper ضخ دم</h3>
+            <ul class="exercise-list">
+                <li>تمرينين صدر | 3 × 12</li>
+                <li>تمرينين ظهر | 3 × 12</li>
+                <li>تمرين باي | 3 × 12</li>
+                <li>تمرين تراي | 3 × 12</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="result-box">
+        <h4>⚡ أهم قواعد التضخيم:</h4>
+        <p>• زيادة تدريجية (Progressive Overload) أسبوعياً.</p>
+        <p>• بروتين: 130–150 جرام يومياً (وزنك × 1.6 إلى 2).</p>
+        <p>• سعرات: احتياجك + 300–400 سعر حراري.</p>
+        <p>• نوم: 7–8 ساعات للاستشفاء.</p>
+    </div>
+</div>
+
+<div class="section" id="lab">
+    <span class="back-btn" onclick="goHome()">⬅ العودة للرئيسية</span>
+    <h2>🧪 Smart Lab Analyzer</h2>
+    <input type="number" id="height" placeholder="الطول (سم)">
+    <input type="number" id="weight" placeholder="الوزن (كجم)">
+    <button onclick="calculate()">تحليل الحالة</button>
+    <div id="output"></div>
+</div>
+
+<div class="section" id="fatmap">
+    <span class="back-btn" onclick="goHome()">⬅ العودة للرئيسية</span>
+    <h2>🗺️ Fat Zone Analyzer</h2>
+    <select id="zone">
+        <option value="البطن والأجناب">البطن والأجناب</option>
+        <option value="الصدر">الصدر</option>
+        <option value="الأرداف">الأرداف</option>
+    </select>
+    <button onclick="analyzeZone()">حل مشكلة المنطقة</button>
+    <div id="zoneResult"></div>
+</div>
+
+<script>
+    function showSection(id) {
+        document.getElementById("dashboard").style.display = "none";
+        document.querySelectorAll(".section").forEach(sec => sec.style.display = "none");
+        document.getElementById(id).style.display = "block";
+        window.scrollTo(0,0);
+    }
+
+    function goHome() {
+        document.getElementById("dashboard").style.display = "grid";
+        document.querySelectorAll(".section").forEach(sec => sec.style.display = "none");
+    }
+
+    function calculate() {
+        let h = document.getElementById("height").value / 100;
+        let w = document.getElementById("weight").value;
+        if (!h || !w) return;
+        let bmi = (w / (h * h)).toFixed(1);
+        let ideal = (22.5 * h * h).toFixed(1);
+        document.getElementById("output").innerHTML = `<div class="result-box">BMI: ${bmi}<br>الوزن المثالي: ${ideal} كجم</div>`;
+    }
+
+    function analyzeZone() {
+        let zone = document.getElementById("zone").value;
+        document.getElementById("zoneResult").innerHTML = `<div class="result-box">تحليل ${zone}: الالتزام بعجز سعرات وكارديو بعد المقاومة هو الحل الوحيد.</div>`;
+    }
+</script>
+
+</body>
+</html>
+
+
